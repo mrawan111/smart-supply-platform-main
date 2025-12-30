@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تفاصيل الطلب #ORD-2025-1189</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+    @keyframes progress {
+        0% { width: 0%; }
+        100% { width: 75%; }
+    }
+    .animate-slide-in { animation: slideIn 0.6s ease-out; }
+    .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.15);
+    }
+    .status-badge {
+        animation: pulse 2s infinite;
+    }
+    .progress-bar {
+        animation: progress 1.5s ease-out;
+    }
+    .timeline-line {
+        background: linear-gradient(to bottom, #10b981 0%, #10b981 60%, #d1d5db 60%, #d1d5db 100%);
+    }
+</style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="px-4 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <button onclick="window.history.back()" class="p-2 hover:bg-gray-100 rounded-full transition-all">
+                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <div>
+                        <h1 class="text-xl lg:text-2xl font-black text-gray-900">تفاصيل الطلب</h1>
+                        <p class="text-sm text-gray-600">#ORD-2025-1189</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="p-2 hover:bg-gray-100 rounded-full transition-all">
+                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                    </button>
+                    <button class="p-2 hover:bg-gray-100 rounded-full transition-all">
+                        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="px-4 lg:px-8 py-6 max-w-7xl mx-auto">
+        <!-- Order Status Banner -->
+        <div class="bg-gradient-to-r from-amber-500 to-orange-600 rounded-2xl p-6 mb-6 text-white animate-slide-in">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-white bg-opacity-20 p-4 rounded-xl status-badge">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-black mb-1">🚚 طلبك في الطريق إليك!</h2>
+                        <p class="text-white text-opacity-90">الوصول المتوقع: اليوم، 6:00 مساءً</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button class="px-6 py-3 bg-white text-amber-600 rounded-xl font-bold hover:shadow-xl transition-all flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        تتبع الشحنة
+                    </button>
+                </div>
+            </div>
+            <!-- Progress Bar -->
+            <div class="mt-6">
+                <div class="bg-white bg-opacity-20 rounded-full h-3 overflow-hidden">
+                    <div class="progress-bar bg-white h-full rounded-full" style="width: 75%"></div>
+                </div>
+                <p class="text-sm text-white text-opacity-90 mt-2">75% مكتمل - في طريقه إليك</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Main Content -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Tracking Timeline -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 animate-fade-in">
+                    <h3 class="text-xl font-black text-gray-900 mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                        </svg>
+                        تتبع حالة الطلب
+                    </h3>
+
+                    <div class="space-y-6">
+                        <!-- Step 1: Confirmed -->
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <div class="w-1 h-20 bg-green-500"></div>
+                            </div>
+                            <div class="flex-1 pb-6">
+                                <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4">
+                                    <h4 class="text-lg font-black text-green-900 mb-2">✓ تم تأكيد الطلب</h4>
+                                    <p class="text-sm text-green-700 mb-1">تم استلام طلبك بنجاح وجاري المعالجة</p>
+                                    <div class="flex items-center gap-2 text-xs text-green-600 mt-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        20 أكتوبر 2025، 10:30 صباحاً
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Processing -->
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <div class="w-1 h-20 bg-green-500"></div>
+                            </div>
+                            <div class="flex-1 pb-6">
+                                <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4">
+                                    <h4 class="text-lg font-black text-green-900 mb-2">✓ جاري تحضير الطلب</h4>
+                                    <p class="text-sm text-green-700 mb-1">يتم تجهيز منتجاتك للشحن</p>
+                                    <div class="flex items-center gap-2 text-xs text-green-600 mt-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        20 أكتوبر 2025، 11:15 صباحاً
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Picked Up -->
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
+                                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <div class="w-1 h-20 bg-green-500"></div>
+                            </div>
+                            <div class="flex-1 pb-6">
+                                <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4">
+                                    <h4 class="text-lg font-black text-green-900 mb-2">✓ تم استلام الشحنة من قبل شركة التوصيل</h4>
+                                    <p class="text-sm text-green-700 mb-1">الطرد في مستودع الشحن</p>
+                                    <div class="flex items-center gap-2 text-xs text-green-600 mt-2">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        20 أكتوبر 2025، 2:45 مساءً
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Out for Delivery (Current) -->
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-14 h-14 bg-amber-500 rounded-full flex items-center justify-center shadow-xl status-badge">
+                                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+                                    </svg>
+                                </div>
+                                <div class="w-1 h-20 bg-gray-300"></div>
+                            </div>
+                            <div class="flex-1 pb-6">
+                                <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-4">
+                                    <h4 class="text-lg font-black text-amber-900 mb-2">🚚 في الطريق إليك</h4>
+                                    <p class="text-sm text-amber-700 mb-3">السائق في طريقه لتوصيل طلبك</p>
+                                    <div class="bg-white rounded-lg p-3 mb-3">
+                                        <div class="flex items-center gap-3 mb-2">
+                                            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold">
+                                                أ
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-gray-900">أحمد محمد</p>
+                                                <p class="text-xs text-gray-600">سائق التوصيل</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="flex-1 px-3 py-2 bg-green-500 text-white rounded-lg text-sm font-bold hover:bg-green-600 transition-all flex items-center justify-center gap-1">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-3.28a1 1 0 01-.948-.684l-1.498-4.493a1 1 0 01.502-1.21l2.257-1.13a11.042 11.042 0 00-5.516-5.516l-1.13 2.257a1 1 0 01-1.21.502L2.51 8.684A1 1 0 011.826 7.736V5a2 2 0 012-2z"/>
+                                                </svg>
+                                                اتصال
+                                            </button>
+                                            <button class="flex-1 px-3 py-2 bg-blue-500 text-white rounded-lg text-sm font-bold hover:bg-blue-600 transition-all flex items-center justify-center gap-1">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                                                </svg>
+                                                رسالة
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-amber-700">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        الوصول المتوقع: اليوم، 6:00 مساءً
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Delivered -->
+                        <div class="flex gap-4">
+                            <div class="flex flex-col items-center">
+                                <div class="w-14 h-14 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <svg class="w-7 h-7 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-gray-50 border-2 border-gray-200 rounded-xl p-4">
+                                    <h4 class="text-lg font-black text-gray-400 mb-2">تم التسليم</h4>
+                                    <p class="text-sm text-gray-400">في انتظار استلام الطلب</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Items -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-black text-gray-900 mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        المنتجات (3 منتجات)
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- Product 1 -->
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover-lift cursor-pointer">
+                            <div class="w-24 h-24 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-16 h-16 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 mb-1">باراسيتامول 500 ملغ</h4>
+                                <p class="text-sm text-gray-600 mb-2">علبة 20 قرص - مسكن للآلام</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-bold">مسكن</span>
+                                    <span class="text-sm text-gray-600">الكمية: 1</span>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-gray-500 line-through">120 ريال</p>
+                                <p class="text-xl font-black text-gray-900">95 ريال</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Order Summary -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                    <h3 class="text-xl font-black text-gray-900 mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                        ملخص الطلب
+                    </h3>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between text-gray-700">
+                            <span>المجموع الفرعي:</span>
+                            <span class="font-bold">233 ريال</span>
+                        </div>
+                        <div class="flex justify-between text-gray-700">
+                            <span>التخفيض:</span>
+                            <span class="font-bold text-green-600">-40 ريال</span>
+                        </div>
+                        <div class="flex justify-between text-gray-700">
+                            <span>رسوم التوصيل:</span>
+                            <span class="font-bold text-green-600">مجاني</span>
+                        </div>
+                        <div class="flex justify-between text-gray-700">
+                            <span>الضريبة (15%):</span>
+                            <span class="font-bold">28.95 ريال</span>
+                        </div>
+                        <div class="border-t-2 border-gray-200 pt-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-black text-gray-900">المجموع الكلي:</span>
+                                <span class="text-3xl font-black text-blue-600">221.95 ريال</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-4 mb-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <p class="font-bold text-green-900 text-sm">تم الدفع بنجاح</p>
+                        </div>
+                        <p class="text-xs text-green-700">عبر بطاقة ائتمان تنتهي بـ ****4532</p>
+                    </div>
+
+                    <button class="w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold hover:shadow-xl transition-all flex items-center justify-center gap-2 mb-3">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                        تحميل الفاتورة
+                    </button>
+
+                    <button class="w-full px-6 py-4 border-2 border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        مشاركة الطلب
+                    </button>
+                </div>
+
+                <!-- Delivery Information -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-black text-gray-900 mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        معلومات التوصيل
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">اسم المستلم</p>
+                            <p class="font-bold text-gray-900">محمد أحمد السعيد</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">رقم الهاتف</p>
+                            <p class="font-bold text-gray-900">+966 50 123 4567</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">العنوان</p>
+                            <p class="font-bold text-gray-900">شارع الملك فهد، حي النزهة</p>
+                            <p class="text-sm text-gray-600">الرياض 12345، المملكة العربية السعودية</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-3">
+                            <p class="text-sm text-gray-600 mb-1">ملاحظات التوصيل</p>
+                            <p class="text-sm text-gray-900">الرجاء الاتصال عند الوصول. المبنى رقم 25، الدور الثالث</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Support -->
+                <div class="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl shadow-lg p-6 text-white">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="bg-white bg-opacity-20 p-3 rounded-xl">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-lg">هل تحتاج مساعدة؟</h3>
+                            <p class="text-sm text-white text-opacity-90">نحن هنا لخدمتك 24/7</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button class="w-full px-4 py-3 bg-white text-purple-600 rounded-xl font-bold hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                            </svg>
+                            محادثة مباشرة
+                        </button>
+                        <button class="w-full px-4 py-3 bg-white bg-opacity-20 text-white rounded-xl font-bold hover:bg-opacity-30 transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-3.28a1 1 0 01-.948-.684l-1.498-4.493a1 1 0 01.502-1.21l2.257-1.13a11.042 11.042 0 00-5.516-5.516l-1.13 2.257a1 1 0 01-1.21.502L2.51 8.684A1 1 0 011.826 7.736V5a2 2 0 012-2z"/>
+                            </svg>
+                            اتصل بنا
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Order Actions -->
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-black text-gray-900 mb-4">إجراءات الطلب</h3>
+                    <div class="space-y-3">
+                        <button class="w-full px-4 py-3 bg-red-50 text-red-600 rounded-xl font-bold hover:bg-red-100 transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                            إلغاء الطلب
+                        </button>
+                        <button class="w-full px-4 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                            تعديل العنوان
+                        </button>
+                        <button class="w-full px-4 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            الإبلاغ عن مشكلة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Info Section -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+            <!-- Estimated Delivery -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 hover-lift">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="bg-blue-100 p-3 rounded-xl">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-gray-900">موعد التسليم</h4>
+                        <p class="text-sm text-gray-600">الوقت المتوقع</p>
+                    </div>
+                </div>
+                <p class="text-2xl font-black text-blue-600 mb-2">6:00 مساءً</p>
+                <p class="text-sm text-gray-600">اليوم، 25 أكتوبر 2025</p>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 hover-lift">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="bg-green-100 p-3 rounded-xl">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-gray-900">طريقة الدفع</h4>
+                        <p class="text-sm text-gray-600">تم الدفع بنجاح</p>
+                    </div>
+                </div>
+                <p class="text-lg font-black text-gray-900 mb-2">بطاقة ائتمان</p>
+                <p class="text-sm text-gray-600">Visa •••• 4532</p>
+            </div>
+
+            <!-- Order Date -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 hover-lift">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="bg-purple-100 p-3 rounded-xl">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-gray-900">تاريخ الطلب</h4>
+                        <p class="text-sm text-gray-600">تم إنشاء الطلب</p>
+                    </div>
+                </div>
+                <p class="text-lg font-black text-gray-900 mb-2">20 أكتوبر 2025</p>
+                <p class="text-sm text-gray-600">10:30 صباحاً</p>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="bg-white rounded-2xl shadow-lg p-6 mt-8">
+            <h3 class="text-2xl font-black text-gray-900 mb-6 flex items-center gap-2">
+                <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                الأسئلة الشائعة
+            </h3>
+
+            <div class="space-y-4">
+                <details class="bg-gray-50 rounded-xl p-4 cursor-pointer">
+                    <summary class="font-bold text-gray-900 cursor-pointer">كيف يمكنني تتبع طلبي؟</summary>
+                    <p class="text-sm text-gray-600 mt-3">يمكنك تتبع طلبك مباشرة من هذه الصفحة أو من خلال رقم الطلب المرسل إليك عبر الرسائل النصية والبريد الإلكتروني.</p>
+                </details>
+
+                <details class="bg-gray-50 rounded-xl p-4 cursor-pointer">
+                    <summary class="font-bold text-gray-900 cursor-pointer">هل يمكنني تعديل الطلب بعد إتمامه؟</summary>
+                    <p class="text-sm text-gray-600 mt-3">يمكنك تعديل عنوان التوصيل قبل شحن الطلب. بعد الشحن، لن يكون بالإمكان إجراء أي تعديلات.</p>
+                </details>
+
+                <details class="bg-gray-50 rounded-xl p-4 cursor-pointer">
+                    <summary class="font-bold text-gray-900 cursor-pointer">ماذا لو لم أكن موجوداً عند التوصيل؟</summary>
+                    <p class="text-sm text-gray-600 mt-3">سيحاول السائق الاتصال بك. إذا لم تتمكن من الاستلام، يمكنك إعادة جدولة التوصيل أو اختيار شخص آخر لاستلام الطلب.</p>
+                </details>
+
+                <details class="bg-gray-50 rounded-xl p-4 cursor-pointer">
+                    <summary class="font-bold text-gray-900 cursor-pointer">كيف يمكنني إلغاء الطلب؟</summary>
+                    <p class="text-sm text-gray-600 mt-3">يمكنك إلغاء الطلب من خلال زر "إلغاء الطلب" في هذه الصفحة قبل الشحن. بعد الشحن، يمكنك رفض استلام الطلب وسيتم استرداد المبلغ.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Bottom Actions (Mobile) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white shadow-2xl p-4 lg:hidden border-t-2 border-gray-200 z-50">
+        <div class="flex gap-3">
+            <button class="flex-1 px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-xl font-bold hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                تتبع
+            </button>
+            <button class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition-all flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+                دعم
+            </button>
+        </div>
+    </div>
+</body>
+</html>كمية: 2</span>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xs text-gray-500 line-through">90 ريال</p>
+                                <p class="text-xl font-black text-gray-900">70 ريال</p>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover-lift cursor-pointer">
+                            <div class="w-24 h-24 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-16 h-16 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 mb-1">فيتامين د 5000 وحدة</h4>
+                                <p class="text-sm text-gray-600 mb-2">علبة 30 كبسولة - مكمل غذائي</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-1 bg-amber-100 text-amber-700 text-xs rounded-full font-bold">فيتامين</span>
+                                    <span class="text-sm text-gray-600">الكمية: 1</span>
+                                </div>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-xl font-black text-gray-900">68 ريال</p>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover-lift cursor-pointer">
+                            <div class="w-24 h-24 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-16 h-16 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 mb-1">كمامات طبية N95</h4>
+                                <p class="text-sm text-gray-600 mb-2">علبة 50 كمامة - حماية عالية</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-bold">معدات طبية</span>
+                                    <span class="text-sm text-gray-600">ال

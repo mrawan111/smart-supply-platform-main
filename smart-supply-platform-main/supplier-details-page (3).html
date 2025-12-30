@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المورد - شركة التوريدات المتقدمة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-slide-in { animation: slideIn 0.5s ease-out; }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .gradient-animate {
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .tab-active {
+            border-bottom: 3px solid #9333ea;
+            color: #9333ea;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200 shadow-lg">
+        <!-- TopBar -->
+        <div class="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 gradient-animate">
+            <div class="px-4 lg:px-8 py-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-xl bg-white/95 shadow-lg flex items-center justify-center animate-float">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="font-bold text-white text-base">سوق التوريد الذكي</h1>
+                            <p class="text-xs text-white/90">تسوق من أفضل الموردين</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <a href="#" class="relative p-2 hover:bg-white/20 rounded-lg transition-all">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 h-5 w-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold">3</span>
+                        </a>
+
+                        <a href="#" class="relative p-2 hover:bg-white/20 rounded-lg transition-all">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 h-5 w-5 bg-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold">12</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="px-4 lg:px-8 py-4 bg-white border-b border-gray-200">
+        <div class="flex items-center gap-2 text-sm">
+            <a href="#" class="text-gray-600 hover:text-purple-600">الرئيسية</a>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <a href="#" class="text-gray-600 hover:text-purple-600">الموردين</a>
+            <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span class="text-purple-600 font-semibold">شركة التوريدات المتقدمة</span>
+        </div>
+    </div>
+
+    <main class="px-4 lg:px-8 py-8">
+        <!-- Supplier Header Card -->
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8 animate-slide-in">
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Supplier Logo -->
+                <div class="flex-shrink-0">
+                    <div class="h-32 w-32 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-black text-5xl shadow-xl">
+                        شت
+                    </div>
+                </div>
+
+                <!-- Supplier Info -->
+                <div class="flex-1">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h1 class="text-3xl font-black text-gray-900 mb-2">شركة التوريدات المتقدمة</h1>
+                            <p class="text-gray-600 mb-3">Advanced Supply Solutions Company</p>
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-yellow-500 text-lg">★★★★★</span>
+                                    <span class="text-sm font-bold text-gray-700">(4.9)</span>
+                                    <span class="text-sm text-gray-500">2,456 تقييم</span>
+                                </div>
+                                <div class="h-4 w-px bg-gray-300"></div>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full font-semibold">موثوق ✓</span>
+                            </div>
+                        </div>
+                        <button class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-bold hover:shadow-xl transition-all flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                            متابعة المورد
+                        </button>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4">
+                            <div class="text-2xl font-black text-blue-600 mb-1">350+</div>
+                            <div class="text-xs text-gray-600">منتج متوفر</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-4">
+                            <div class="text-2xl font-black text-green-600 mb-1">98%</div>
+                            <div class="text-xs text-gray-600">رضا العملاء</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-4">
+                            <div class="text-2xl font-black text-purple-600 mb-1">12,500+</div>
+                            <div class="text-xs text-gray-600">طلب مكتمل</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl p-4">
+                            <div class="text-2xl font-black text-orange-600 mb-1">5 سنوات</div>
+                            <div class="text-xs text-gray-600">في السوق</div>
+                        </div>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs rounded-full font-semibold">إلكترونيات</span>
+                        <span class="px-3 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">توصيل سريع</span>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs rounded-full font-semibold">ضمان شامل</span>
+                        <span class="px-3 py-1 bg-pink-100 text-pink-700 text-xs rounded-full font-semibold">أسعار منافسة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-8">
+            <h3 class="text-xl font-black text-gray-900 mb-4">معلومات الاتصال</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                    <div class="p-3 bg-purple-100 rounded-lg">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 mb-1">الهاتف</div>
+                        <div class="font-bold text-gray-900">+966 11 234 5678</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                    <div class="p-3 bg-blue-100 rounded-lg">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 mb-1">البريد الإلكتروني</div>
+                        <div class="font-bold text-gray-900">info@advanced-supply.com</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                    <div class="p-3 bg-green-100 rounded-lg">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500 mb-1">العنوان</div>
+                        <div class="font-bold text-gray-900">الرياض، حي الملقا</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 mb-8">
+            <div class="border-b border-gray-200 px-6">
+                <div class="flex gap-6 overflow-x-auto custom-scrollbar">
+                    <button onclick="switchTab('products')" class="tab-button py-4 px-2 font-bold text-gray-700 hover:text-purple-600 transition-all whitespace-nowrap tab-active">
+                        المنتجات (350)
+                    </button>
+                    <button onclick="switchTab('about')" class="tab-button py-4 px-2 font-bold text-gray-700 hover:text-purple-600 transition-all whitespace-nowrap">
+                        عن المورد
+                    </button>
+                    <button onclick="switchTab('reviews')" class="tab-button py-4 px-2 font-bold text-gray-700 hover:text-purple-600 transition-all whitespace-nowrap">
+                        التقييمات (2,456)
+                    </button>
+                    <button onclick="switchTab('policies')" class="tab-button py-4 px-2 font-bold text-gray-700 hover:text-purple-600 transition-all whitespace-nowrap">
+                        السياسات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products-tab" class="p-6">
+                <!-- Filters -->
+                <div class="flex flex-wrap items-center gap-4 mb-6">
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option>جميع الفئات</option>
+                        <option>هواتف ذكية</option>
+                        <option>حواسيب محمولة</option>
+                        <option>إكسسوارات</option>
+                        <option>أجهزة لوحية</option>
+                    </select>
+
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <option>الأعلى تقييماً</option>
+                        <option>الأقل سعراً</option>
+                        <option>الأعلى سعراً</option>
+                        <option>الأحدث</option>
+                    </select>
+
+                    <div class="flex-1"></div>
+
+                    <div class="relative">
+                        <input type="text" placeholder="ابحث في منتجات المورد..." class="w-64 px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <svg class="w-5 h-5 text-gray-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Product 1 -->
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover-lift cursor-pointer">
+                        <div class="relative">
+                            <div class="h-48 bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-3 right-3 px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full">متوفر</span>
+                            <button class="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-50 transition-all">
+                                <svg class="w-5 h-5 text-gray-400 hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-base font-black text-gray-900 mb-1">iPhone 15 Pro Max</h3>
+                            <p class="text-sm text-gray-600 mb-3">256GB - تيتانيوم أزرق</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-yellow-500 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-500">(892)</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-xs text-gray-500 line-through">5,500 ريال</span>
+                                    <span class="text-xl font-black text-blue-600 block">4,999 ريال</span>
+                                </div>
+                                <span class="px-2 py-1 bg-red-100 text-red-600 text-xs font-bold rounded">-9%</span>
+                            </div>
+                            <button class="w-full px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover-lift cursor-pointer">
+                        <div class="relative">
+                            <div class="h-48 bg-gradient-to-br from-purple-50 to-pink-50 flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-3 right-3 px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full">متوفر</span>
+                            <button class="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-50 transition-all">
+                                <svg class="w-5 h-5 text-gray-400 hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-base font-black text-gray-900 mb-1">MacBook Pro 16"</h3>
+                            <p class="text-sm text-gray-600 mb-3">M3 Max - 1TB SSD</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-yellow-500 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-500">(654)</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-xl font-black text-purple-600 block">12,999 ريال</span>
+                                </div>
+                            </div>
+                            <button class="w-full px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover-lift cursor-pointer">
+                        <div class="relative">
+                            <div class="h-48 bg-gradient-to-br from-green-50 to-emerald-50 flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-3 right-3 px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full">متوفر</span>
+                            <button class="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-50 transition-all">
+                                <svg class="w-5 h-5 text-gray-400 hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-base font-black text-gray-900 mb-1">iPad Pro 12.9"</h3>
+                            <p class="text-sm text-gray-600 mb-3">M2 - 512GB - WiFi</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-yellow-500 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-500">(421)</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-xs text-gray-500 line-through">4,200 ريال</span>
+                                    <span class="text-xl font-black text-green-600 block">3,799 ريال</span>
+                                </div>
+                                <span class="px-2 py-1 bg-red-100 text-red-600 text-xs font-bold rounded">-10%</span>
+                            </div>
+                            <button class="w-full px-4 py-2 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover-lift cursor-pointer">
+                        <div class="relative">
+                            <div class="h-48 bg-gradient-to-br from-orange-50 to-red-50 flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-3 right-3 px-3 py-1 bg-yellow-500 text-white text-xs font-bold rounded-full">كمية محدودة</span>
+                            <button class="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-50 transition-all">
+                                <svg class="w-5 h-5 text-gray-400 hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-base font-black text-gray-900 mb-1">AirPods Pro 2</h3>
+                            <p class="text-sm text-gray-600 mb-3">جيل ثاني - USB-C</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-yellow-500 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-500">(1,234)</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-xl font-black text-orange-600 block">899 ريال</span>
+                                </div>
+                            </div>
+                            <button class="w-full px-4 py-2 bg-gradient-to-r from-orange-600 to-red-600 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover-lift cursor-pointer">
+                        <div class="relative">
+                            <div class="h-48 bg-gradient-to-br from-pink-50 to-rose-50 flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-3 right-3 px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full">متوفر</span>
+                            <button class="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-50 transition-all">
+                                <svg class="w-5 h-5 text-gray-400 hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-base font-black text-gray-900 mb-1">Samsung Galaxy S24 Ultra</h3>
+                            <p class="text-sm text-gray-600 mb-3">512GB - تيتانيوم رمادي</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-yellow-500 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-500">(756)</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-xs text-gray-500 line-through">5,200 ريال</span>
+                                    <span class="text-xl font-black text-pink-600 block">4,699 ريال</span>
+                                </div>
+                                <span class="px-2 py-1 bg-red-100 text-red-600 text-xs font-bold rounded">-10%</span>
+                            </div>
+                            <button class="w-full px-4 py-2 bg-gradient-to-r from-pink-600 to-rose-600 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover-lift cursor-pointer">
+                        <div class="relative">
+                            <div class="h-48 bg-gradient-to-br from-cyan-50 to-blue-50 flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-3 right-3 px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full">متوفر</span>
+                            <button class="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-50 transition-all">
+                                <svg class="w-5 h-5 text-gray-400 hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-base font-black text-gray-900 mb-1">Dell XPS 15</h3>
+                            <p class="text-sm text-gray-600 mb-3">Intel i7 - 32GB RAM</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-yellow-500 text-sm">★★★★☆</span>
+                                <span class="text-xs text-gray-500">(389)</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-xl font-black text-cyan-600 block">7,499 ريال</span>
+                                </div>
+                            </div>
+                            <button class="w-full px-4 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 7 -->
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover-lift cursor-pointer">
+                        <div class="relative">
+                            <div class="h-48 bg-gradient-to-br from-indigo-50 to-purple-50 flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-3 right-3 px-3 py-1 bg-red-500 text-white text-xs font-bold rounded-full">عرض خاص</span>
+                            <button class="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-50 transition-all">
+                                <svg class="w-5 h-5 text-gray-400 hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-base font-black text-gray-900 mb-1">Canon EOS R6 Mark II</h3>
+                            <p class="text-sm text-gray-600 mb-3">كاميرا احترافية - بدون عدسة</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-yellow-500 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-500">(178)</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-xs text-gray-500 line-through">11,000 ريال</span>
+                                    <span class="text-xl font-black text-indigo-600 block">9,499 ريال</span>
+                                </div>
+                                <span class="px-2 py-1 bg-red-100 text-red-600 text-xs font-bold rounded">-14%</span>
+                            </div>
+                            <button class="w-full px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product 8 -->
+                    <div class="bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden hover-lift cursor-pointer">
+                        <div class="relative">
+                            <div class="h-48 bg-gradient-to-br from-amber-50 to-yellow-50 flex items-center justify-center p-6">
+                                <svg class="w-32 h-32 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="absolute top-3 right-3 px-3 py-1 bg-green-500 text-white text-xs font-bold rounded-full">متوفر</span>
+                            <button class="absolute top-3 left-3 p-2 bg-white rounded-full shadow-md hover:bg-red-50 transition-all">
+                                <svg class="w-5 h-5 text-gray-400 hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-base font-black text-gray-900 mb-1">Apple Watch Series 9</h3>
+                            <p class="text-sm text-gray-600 mb-3">GPS - 45mm - ألومنيوم</p>
+                            <div class="flex items-center gap-1 mb-3">
+                                <span class="text-yellow-500 text-sm">★★★★★</span>
+                                <span class="text-xs text-gray-500">(912)</span>
+                            </div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div>
+                                    <span class="text-xl font-black text-amber-600 block">1,799 ريال</span>
+                                </div>
+                            </div>
+                            <button class="w-full px-4 py-2 bg-gradient-to-r from-amber-600 to-yellow-600 text-white rounded-lg font-bold hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                إضافة للسلة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex items-center justify-center gap-2 mt-8">
+                    <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+                        </svg>
+                    </button>
+                    <button class="px-4 py-2 bg-purple-600 text-white rounded-lg font-bold">1</button>
+                    <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">2</button>
+                    <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">3</button>
+                    <span class="px-2">...</span>
+                    <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">44</button>
+                    <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- About Tab -->
+            <div id="about-tab" class="p-6 hidden">
+                <div class="prose max-w-none">
+                    <h3 class="text-2xl font-black text-gray-900 mb-4">عن شركة التوريدات المتقدمة</h3>
+                    
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 mb-6">
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            شركة التوريدات المتقدمة هي إحدى الشركات الرائدة في مجال توريد الأجهزة الإلكترونية والتقنية في المملكة العربية السعودية. تأسست الشركة عام 2019 برؤية واضحة: توفير أحدث التقنيات بأفضل الأسعار مع خدمة عملاء استثنائية.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            نحن نفخر بشراكاتنا مع أكبر العلامات التجارية العالمية مثل Apple و Samsung و Dell و Canon وغيرها، مما يضمن لعملائنا الحصول على منتجات أصلية 100% مع ضمان شامل.
+                        </p>
+                    </div>
+
+                    <h4 class="text-xl font-black text-gray-900 mb-4">لماذا تختارنا؟</h4>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-xl">
+                            <div class="p-2 bg-blue-500 rounded-lg flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900 mb-1">توصيل سريع</h5>
+                                <p class="text-sm text-gray-600">توصيل خلال 24-48 ساعة داخل الرياض</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-4 bg-purple-50 rounded-xl">
+                            <div class="p-2 bg-purple-500 rounded-lg flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900 mb-1">ضمان شامل</h5>
+                                <p class="text-sm text-gray-600">ضمان لمدة سنة إلى سنتين على جميع المنتجات</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-4 bg-orange-50 rounded-xl">
+                            <div class="p-2 bg-orange-500 rounded-lg flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900 mb-1">دعم فني متميز</h5>
+                                <p class="text-sm text-gray-600">فريق دعم متاح على مدار الساعة</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-4 bg-green-50 rounded-xl">
+                            <div class="p-2 bg-green-500 rounded-lg flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-gray-900 mb-1">منتجات أصلية 100%</h5>
+                                <p class="text-sm text-gray-600">جميع منتجاتنا أصلية ومعتمدة من الوكلاء الرسميين</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-xl font-black text-gray-900 mb-4">خدماتنا</h4>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-700">بيع وتوريد جميع أنواع الأجهزة الإلكترونية والتقنية</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-700">خدمة ما بعد البيع والصيانة المعتمدة</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-700">استشارات تقنية مجانية لاختيار الأجهزة المناسبة</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-700">خدمات التوصيل والتركيب للشركات والمؤسسات</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-gray-700">برامج تقسيط مرنة بدون فوائد</span>
+                        </li>
+                    </ul>
+
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-6 text-white">
+                        <h4 class="text-xl font-black mb-2">رؤيتنا</h4>
+                        <p class="leading-relaxed">
+                            نسعى لأن نكون الخيار الأول للعملاء في المملكة العربية السعودية عندما يتعلق الأمر بالتقنية والإلكترونيات، من خلال تقديم تجربة تسوق استثنائية تجمع بين الجودة والسعر المناسب والخدمة المتميزة.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Tab -->
+            <div id="reviews-tab" class="p-6 hidden">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-black text-gray-900 mb-6">تقييمات العملاء</h3>
+                    
+                    <!-- Rating Summary -->
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 mb-6">
+                        <div class="flex flex-col md:flex-row items-center gap-8">
+                            <div class="text-center">
+                                <div class="text-6xl font-black text-purple-600 mb-2">4.9</div>
+                                <div class="flex items-center justify-center gap-1 mb-2">
+                                    <span class="text-yellow-500 text-2xl">★★★★★</span>
+                                </div>
+                                <div class="text-sm text-gray-600">من 2,456 تقييم</div>
+                            </div>
+                            
+                            <div class="flex-1 w-full">
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-sm text-gray-600 w-16">5 نجوم</span>
+                                        <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500" style="width: 85%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-12">2,088</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-sm text-gray-600 w-16">4 نجوم</span>
+                                        <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500" style="width: 10%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-12">246</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-sm text-gray-600 w-16">3 نجوم</span>
+                                        <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500" style="width: 3%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-12">74</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-sm text-gray-600 w-16">2 نجوم</span>
+                                        <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500" style="width: 1%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-12">25</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-sm text-gray-600 w-16">1 نجمة</span>
+                                        <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                                            <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500" style="width: 1%"></div>
+                                        </div>
+                                        <span class="text-sm font-bold text-gray-900 w-12">23</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Individual Reviews -->
+                    <div class="space-y-4">
+                        <!-- Review 1 -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-all">
+                            <div class="flex items-start gap-4 mb-4">
+                                <img src="https://ui-avatars.com/api/?name=محمد+العتيبي&background=667eea&color=fff" class="w-12 h-12 rounded-full" alt="محمد العتيبي">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <h4 class="font-bold text-gray-900">محمد العتيبي</h4>
+                                        <span class="text-sm text-gray-500">منذ 3 أيام</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-yellow-500">★★★★★</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">مشتري موثق</span>
+                                    </div>
+                                    <p class="text-gray-700 mb-2">تجربة رائعة! اشتريت iPhone 15 Pro Max والجهاز وصل في وقت قياسي والتغليف ممتاز. الموظفين متعاونين جداً وساعدوني في نقل البيانات. أنصح بالتعامل معهم 👍</p>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <button class="flex items-center gap-1 hover:text-purple-600">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+                                            </svg>
+                                            مفيد (234)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-all">
+                            <div class="flex items-start gap-4 mb-4">
+                                <img src="https://ui-avatars.com/api/?name=سارة+أحمد&background=ec4899&color=fff" class="w-12 h-12 rounded-full" alt="سارة أحمد">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <h4 class="font-bold text-gray-900">سارة أحمد</h4>
+                                        <span class="text-sm text-gray-500">منذ أسبوع</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-yellow-500">★★★★★</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">مشتري موثق</span>
+                                    </div>
+                                    <p class="text-gray-700 mb-2">اشتريت MacBook Pro وكانت التجربة ممتازة من البداية للنهاية. السعر منافس والتوصيل سريع. الجهاز أصلي 100% وجاء مع جميع الملحقات. شكراً لكم 💜</p>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <button class="flex items-center gap-1 hover:text-purple-600">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+                                            </svg>
+                                            مفيد (189)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-all">
+                            <div class="flex items-start gap-4 mb-4">
+                                <img src="https://ui-avatars.com/api/?name=عبدالله+السعيد&background=3b82f6&color=fff" class="w-12 h-12 rounded-full" alt="عبدالله السعيد">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <h4 class="font-bold text-gray-900">عبدالله السعيد</h4>
+                                        <span class="text-sm text-gray-500">منذ أسبوعين</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-yellow-500">★★★★★</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">مشتري موثق</span>
+                                    </div>
+                                    <p class="text-gray-700 mb-2">مورد موثوق وممتاز. اشتريت عدة أجهزة للمكتب وكانت الصفقة رائعة. حصلت على خصم للطلبيات الكبيرة والتوصيل كان منظم جداً. سأتعامل معهم مرة أخرى بكل تأكيد 🌟</p>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <button class="flex items-center gap-1 hover:text-purple-600">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+                                            </svg>
+                                            مفيد (156)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 4 -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-md transition-all">
+                            <div class="flex items-start gap-4 mb-4">
+                                <img src="https://ui-avatars.com/api/?name=نورة+الشمري&background=10b981&color=fff" class="w-12 h-12 rounded-full" alt="نورة الشمري">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <h4 class="font-bold text-gray-900">نورة الشمري</h4>
+                                        <span class="text-sm text-gray-500">منذ 3 أسابيع</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="text-yellow-500">★★★★★</span>
+                                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full font-semibold">مشتري موثق</span>
+                                    </div>
+                                    <p class="text-gray-700 mb-2">خدمة العملاء رائعة! اشتريت iPad وكان عندي استفسارات كثيرة وتم الرد علي بسرعة واحترافية. الجهاز وصل بحالة ممتازة والسعر أفضل من المحلات الأخرى. شكراً جزيلاً 🙏</p>
+                                    <div class="flex items-center gap-2 text-sm text-gray-500">
+                                        <button class="flex items-center gap-1 hover:text-purple-600">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+                                            </svg>
+                                            مفيد (142)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Load More Button -->
+                    <div class="text-center mt-6">
+                        <button class="px-6 py-3 border-2 border-purple-600 text-purple-600 rounded-xl font-bold hover:bg-purple-600 hover:text-white transition-all">
+                            عرض المزيد من التقييمات
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Policies Tab -->
+            <div id="policies-tab" class="p-6 hidden">
+                <h3 class="text-2xl font-black text-gray-900 mb-6">سياسات المورد</h3>
+
+                <!-- Shipping Policy -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 mb-4">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-blue-100 rounded-lg flex-shrink-0">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-black text-gray-900 mb-3">سياسة التوصيل</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>توصيل مجاني للطلبات فوق 500 ريال داخل الرياض</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>التوصيل خلال 24-48 ساعة داخل الرياض</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>التوصيل خلال 3-5 أيام لباقي مناطق المملكة</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>رسوم التوصيل 30 ريال للطلبات تحت 500 ريال</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Return Policy -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 mb-4">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-green-100 rounded-lg flex-shrink-0">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-black text-gray-900 mb-3">سياسة الاسترجاع والاستبدال</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>إمكانية الاسترجاع خلال 14 يوم من تاريخ الاستلام</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>المنتج يجب أن يكون في حالته الأصلية مع جميع الملحقات</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>استرداد كامل المبلغ في حالة وجود عيب في المنتج</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>الاستبدال مجاني خلال أول 7 أيام</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Warranty Policy -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6 mb-4">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-purple-100 rounded-lg flex-shrink-0">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-black text-gray-900 mb-3">سياسة الضمان</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>ضمان من الشركة المصنعة لمدة سنة على جميع المنتجات</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>إمكانية تمديد الضمان لسنتين إضافيتين</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>خدمة صيانة مجانية خلال فترة الضمان</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>استبدال فوري في حالة العيوب الصناعية</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Policy -->
+                <div class="bg-white border border-gray-200 rounded-xl p-6">
+                    <div class="flex items-start gap-4">
+                        <div class="p-3 bg-orange-100 rounded-lg flex-shrink-0">
+                            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-lg font-black text-gray-900 mb-3">طرق الدفع</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>الدفع عند الاستلام (متاح داخل الرياض فقط)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>الدفع الإلكتروني (Visa, Mastercard, Mada)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>التحويل البنكي (للطلبيات الكبيرة)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-purple-600 mt-1">•</span>
+                                    <span>التقسيط المريح (تابي - تمارا) بدون فوائد</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="px-4 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="font-black text-gray-900 mb-4">عن المنصة</h3>
+                    <p class="text-sm text-gray-600 mb-4">منصة التوريد الذكية تربط بين الموردين والعملاء بطريقة سهلة وآمنة</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="#" class="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                        </a>
+                        <a href="#" class="p-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-black text-gray-900 mb-4">روابط سريعة</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-600 hover:text-purple-600 transition-all">الصفحة الرئيسية</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-purple-600 transition-all">الموردين</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-purple-600 transition-all">الفئات</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-purple-600 transition-all">من نحن</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-black text-gray-900 mb-4">الدعم</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-600 hover:text-purple-600 transition-all">مركز المساعدة</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-purple-600 transition-all">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-purple-600 transition-all">سياسة الخصوصية</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-purple-600 transition-all">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-black text-gray-900 mb-4">تواصل معنا</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            info@supply.com
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            +966 50 123 4567
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            الرياض، المملكة العربية السعودية
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-6 text-center">
+                <p class="text-sm text-gray-600">© 2025 منصة التوريد الذكية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleDropdown(id) {
+            const dropdown = document.getElementById(id);
+            const allDropdowns = document.querySelectorAll('[id$="-dropdown"]');
+            
+            allDropdowns.forEach(d => {
+                if (d.id !== id) d.classList.add('hidden');
+            });
+            
+            dropdown.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const isToggle = event.target.closest('[data-dropdown-toggle]');
+            if (!isToggle) {
+                document.querySelectorAll('[id$="-dropdown"]').forEach(d => {
+                    d.classList.add('hidden');
+                });
+            }
+        });
+
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('[id$="-tab"]').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            
+            // Add active class to clicked button
+            event.target.classList.add('tab-active');
+        }
+    </script>
+</body>
+</html>

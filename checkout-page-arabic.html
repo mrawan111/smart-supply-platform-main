@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>إتمام الطلب - سوق التوريد الذكي</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    .animate-slide-in { animation: slideIn 0.5s ease-out; }
+    .animate-fade-in { animation: fadeIn 0.5s ease-out; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .gradient-animate {
+        background-size: 200% 200%;
+        animation: gradientShift 8s ease infinite;
+    }
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .step-line {
+        position: absolute;
+        top: 20px;
+        right: 50%;
+        width: 100%;
+        height: 2px;
+        background: #e5e7eb;
+        z-index: 0;
+    }
+    .step-active .step-line {
+        background: linear-gradient(to left, #a855f7, #ec4899);
+    }
+</style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200 shadow-lg">
+        <div class="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 gradient-animate">
+            <div class="px-4 lg:px-8 py-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-xl bg-white/95 shadow-lg flex items-center justify-center animate-float">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="font-bold text-white text-base">سوق التوريد الذكي</h1>
+                            <p class="text-xs text-white/90">إتمام عملية الشراء</p>
+                        </div>
+                    </div>
+                    <button onclick="window.history.back()" class="flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-all">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                        <span class="text-white font-semibold text-sm">العودة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="px-4 lg:px-8 py-8">
+        <div class="max-w-7xl mx-auto animate-slide-in">
+            <!-- Progress Steps -->
+            <div class="mb-12">
+                <div class="flex items-center justify-between relative max-w-3xl mx-auto">
+                    <!-- Step 1 - Active -->
+                    <div class="flex flex-col items-center relative z-10 step-active">
+                        <div class="step-line"></div>
+                        <div class="h-12 w-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 flex items-center justify-center text-white font-bold shadow-lg mb-2">
+                            1
+                        </div>
+                        <span class="text-sm font-bold text-purple-600">معلومات التوصيل</span>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center relative z-10">
+                        <div class="step-line"></div>
+                        <div class="h-12 w-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold shadow-md mb-2">
+                            2
+                        </div>
+                        <span class="text-sm font-bold text-gray-500">طريقة الدفع</span>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center relative z-10">
+                        <div class="step-line"></div>
+                        <div class="h-12 w-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold shadow-md mb-2">
+                            3
+                        </div>
+                        <span class="text-sm font-bold text-gray-500">المراجعة</span>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center relative z-10">
+                        <div class="h-12 w-12 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-bold shadow-md mb-2">
+                            4
+                        </div>
+                        <span class="text-sm font-bold text-gray-500">تأكيد</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Main Content -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Delivery Information -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-purple-100 rounded-xl">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-black text-gray-900">معلومات التوصيل</h3>
+                        </div>
+
+                        <form class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">الاسم الأول *</label>
+                                    <input type="text" value="أحمد" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">اسم العائلة *</label>
+                                    <input type="text" value="محمد" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-semibold">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">رقم الجوال *</label>
+                                    <input type="tel" value="+966 50 123 4567" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">البريد الإلكتروني *</label>
+                                    <input type="email" value="ahmed@example.com" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-semibold">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">المدينة *</label>
+                                <select class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-semibold">
+                                    <option>الرياض</option>
+                                    <option>جدة</option>
+                                    <option>الدمام</option>
+                                    <option>مكة المكرمة</option>
+                                    <option>المدينة المنورة</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">العنوان بالتفصيل *</label>
+                                <textarea rows="3" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-semibold" placeholder="رقم المبنى، الشارع، الحي...">حي النخيل، شارع الملك فهد، مبنى 123</textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">الرمز البريدي</label>
+                                <input type="text" value="12345" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-semibold">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">ملاحظات إضافية (اختياري)</label>
+                                <textarea rows="2" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-semibold" placeholder="أي تعليمات خاصة للتوصيل..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Delivery Time -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-blue-100 rounded-xl">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-black text-gray-900">وقت التوصيل المفضل</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="delivery-time" class="peer sr-only" checked>
+                                <div class="p-4 border-2 border-gray-300 rounded-xl hover:border-purple-400 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-bold text-gray-900">صباحي</span>
+                                        <div class="h-5 w-5 rounded-full border-2 border-gray-300 peer-checked:border-purple-600 peer-checked:bg-purple-600 flex items-center justify-center">
+                                            <svg class="w-3 h-3 text-white hidden peer-checked:block" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <p class="text-xs text-gray-600">8 ص - 12 م</p>
+                                </div>
+                            </label>
+
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="delivery-time" class="peer sr-only">
+                                <div class="p-4 border-2 border-gray-300 rounded-xl hover:border-purple-400 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-bold text-gray-900">ظهيرة</span>
+                                        <div class="h-5 w-5 rounded-full border-2 border-gray-300"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-600">12 م - 5 م</p>
+                                </div>
+                            </label>
+
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="delivery-time" class="peer sr-only">
+                                <div class="p-4 border-2 border-gray-300 rounded-xl hover:border-purple-400 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-bold text-gray-900">مسائي</span>
+                                        <div class="h-5 w-5 rounded-full border-2 border-gray-300"></div>
+                                    </div>
+                                    <p class="text-xs text-gray-600">5 م - 10 م</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="p-3 bg-green-100 rounded-xl">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-black text-gray-900">طريقة الدفع</h3>
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="relative cursor-pointer block">
+                                <input type="radio" name="payment" class="peer sr-only" checked>
+                                <div class="p-4 border-2 border-gray-300 rounded-xl hover:border-purple-400 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-12 w-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center">
+                                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-gray-900">بطاقة ائتمانية/مدى</p>
+                                                <p class="text-xs text-gray-600">Visa, Mastercard, Mada</p>
+                                            </div>
+                                        </div>
+                                        <div class="h-6 w-6 rounded-full border-2 border-gray-300 peer-checked:border-purple-600 peer-checked:bg-purple-600 flex items-center justify-center">
+                                            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="relative cursor-pointer block">
+                                <input type="radio" name="payment" class="peer sr-only">
+                                <div class="p-4 border-2 border-gray-300 rounded-xl hover:border-purple-400 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-12 w-12 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center">
+                                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-gray-900">محفظة الموقع</p>
+                                                <p class="text-xs text-gray-600">الرصيد: 3,250 ريال</p>
+                                            </div>
+                                        </div>
+                                        <div class="h-6 w-6 rounded-full border-2 border-gray-300"></div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="relative cursor-pointer block">
+                                <input type="radio" name="payment" class="peer sr-only">
+                                <div class="p-4 border-2 border-gray-300 rounded-xl hover:border-purple-400 peer-checked:border-purple-600 peer-checked:bg-purple-50 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="h-12 w-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
+                                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-gray-900">الدفع عند الاستلام</p>
+                                                <p class="text-xs text-gray-600">نقداً أو بطاقة</p>
+                                            </div>
+                                        </div>
+                                        <div class="h-6 w-6 rounded-full border-2 border-gray-300"></div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sticky top-24">
+                        <h3 class="text-xl font-black text-gray-900 mb-6">ملخص الطلب</h3>
+                        
+                        <!-- Order Items -->
+                        <div class="space-y-4 mb-6 max-h-64 overflow-y-auto custom-scrollbar">
+                            <div class="flex items-center gap-3">
+                                <div class="h-16 w-16 rounded-lg bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-10 h-10 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-bold text-gray-900 truncate">لابتوب HP ProBook</p>
+                                    <p class="text-xs text-gray-600">الكمية: 1</p>
+                                </div>
+                                <p class="text-sm font-black text-gray-900">3,250 ر.س</p>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="h-16 w-16 rounded-lg bg-gradient-to-br from-green-50 to-emerald-50 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-bold text-gray-900 truncate">مجموعة أدوات مكتبية</p>
+                                    <p class="text-xs text-gray-600">الكمية: 2</p>
+                                </div>
+                                <p class="text-sm font-black text-gray-900">1,780 ر.س</p>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <div class="h-16 w-16 rounded-lg bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-10 h-10 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-bold text-gray-900 truncate">فيتامين د 5000</p>
+                                    <p class="text-xs text-gray-600">الكمية: 3</p>
+                                </div>
+                                <p class="text-sm font-black text-gray-900">204 ر.س</p>
+                            </div>
+                        </div>
+
+                        <!-- Coupon -->
+                        <div class="mb-6">
+                            <div class="flex gap-2">
+                                <input type="text" placeholder="كود الخصم" class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-sm font-semibold">
+                                <button class="px-6 py-3 bg-purple-600 text-white rounded-xl font-bold hover:bg-purple-700 transition-all text-sm whitespace-nowrap">
+                                    تطبيق
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-4 space-y-3 mb-6">
+                            <div class="flex justify-between text-gray-600">
+                                <span class="text-sm">المجموع الفرعي</span>

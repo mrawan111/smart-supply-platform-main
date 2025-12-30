@@ -1,0 +1,587 @@
+# ProductView Model - Complete Usage Guide
+
+## 1. Fetch by Unique Row ID
+
+### Get Single Product by ID
+```php
+use App\Models\ProductView;
+
+// Simple find
+$product = ProductView::find(123);
+$product = ProductView::findByUniqueId(123);
+
+// With full details
+$details = ProductView::getProductFullDetails(123);
+```
+
+**Returns complete structure:**
+```php
+[
+    'product' => [...],           // Product details
+    'category' => [...],          // Category info
+    'brand' => [...],             // Brand info
+    'current_location' => [       // Warehouse, branch, manager, stock
+        'warehouse' => [...],
+        'branch' => [...],
+        'manager' => [...],
+        'stock' => [...]
+    ],
+    'other_warehouses' => [...],  // Other locations
+    'institutional_works' => [...],
+    'product_branches' => [...],
+    'sku_variants' => [...],
+    'summary' => [...],           // Aggregated stats
+    'availability' => [...]       // Boolean flags
+]
+```
+
+### Find Multiple Products
+```php
+$products = ProductView::findByUniqueIds([123, 456, 789]);
+```
+
+---
+
+## 2. Fetch All Products
+
+### Basic Fetch All
+```php
+// Get all products
+$products = ProductView::all();
+$products = ProductView::getAllProducts();
+
+// With pagination
+$products = ProductView::paginate(20);
+$products = ProductView::getAllProductsPaginated([], 20);
+```
+
+### With Filters
+```php
+$products = ProductView::getAllProducts([
+    'branch_id' => 1,
+    'warehouse_id' => 3,
+    'category_id' => 5,
+    'brand_id' => 2,
+    'organization_id' => 10,
+    'stock_status' => 'IN_STOCK',
+    'search' => 'laptop',
+    'is_feature' => true
+]);
+```
+
+### By Entity
+```php
+// By branch
+$products = ProductView::getAllByBranch(1);
+
+// By warehouse
+$products = ProductView::getAllByWarehouse(3);
+
+// By category
+$products = ProductView::getAllByCategory(5);
+
+// By brand
+$products = ProductView::getAllByBrand(2);
+
+// By organization
+$products = ProductView::getAllByOrganization(10);
+
+// By SKU (all variants)
+$products = ProductView::getAllBySku('SKU-12345');
+```
+
+### By Stock Status
+```php
+// In stock
+$products = ProductView::getAllInStock();
+$products = ProductView::getAllInStock(branchId: 1);
+
+// Low stock
+$products = ProductView::getAllLowStock();
+$products = ProductView::getAllLowStock(branchId: 1);
+
+// Out of stock
+$products = ProductView::getAllOutOfStock();
+$products = ProductView::getAllOutOfStock(branchId: 1);
+
+// Needs restock
+$products = ProductView::getAllNeedingRestock();
+$products = ProductView::getAllNeedingRestock(branchId: 1);
+```
+
+### Featured Products
+```php
+$featured = ProductView::getAllFeatured();
+$featured = ProductView::getAllFeatured(['branch_id' => 1]);
+```
+
+### Grouped Results
+```php
+// Group by warehouse
+$grouped = ProductView::getAllGroupedByWarehouse();
+$grouped = ProductView::getAllGroupedByWarehouse(branchId: 1);
+
+// Group by category
+$grouped = ProductView::getAllGroupedByCategory();
+
+// Group by brand
+$grouped = ProductView::getAllGroupedByBrand();
+
+// Group by branch
+$grouped = ProductView::getAllGroupedByBranch(organizationId: 1);
+```
+
+---
+
+## 3. Location-Based Queries (Geospatial)
+
+### Get Products by Closest Warehouse
+```php
+// User's location
+$latitude = 30.0444;
+$longitude = 31.2357;
+
+// Get all products sorted by distance
+$products = ProductView::getByClosestWarehouse($latitude, $longitude);
+
+// Within 10km radius
+$products = ProductView::getByClosestWarehouse(
+    $latitude, 
+    $longitude, 
+    radius: 10
+);
+
+// With filters
+$products = ProductView::getByClosestWarehouse(
+    $latitude, 
+    $longitude, 
+    radius: 10,
+    filters: [
+        'category_id' => 5,
+        'stock_status' => 'IN_STOCK'
+    ]
+);
+
+// Each product includes 'distance_km' attribute
+foreach ($products as $product) {
+    echo "{$product->product_name} - {$product->distance_km} km away";
+}
+```
+
+### Get Products by Closest Branch
+```php
+$products = ProductView::getByClosestBranch($latitude, $longitude, radius: 20);
+```
+
+### Find Nearest Available Product
+```php
+// Find nearest warehouse with this product in stock
+$nearest = ProductView::getNearestAvailableProduct(
+    productId: 123,
+    latitude: $latitude,
+    longitude: $longitude,
+    radius: 50 // km
+);
+
+if ($nearest) {
+    echo "Found at {$nearest->warehouse_name}";
+    echo "Distance: {$nearest->distance_km} km";
+    echo "Stock: {$nearest->stock_quantity} units";
+}
+```
+
+### Get Warehouses in Radius
+```php
+$warehouses = ProductView::getWarehousesInRadius(
+    latitude: $latitude,
+    longitude: $longitude,
+    radius: 15,
+    filters: ['stock_status' => 'IN_STOCK']
+);
+
+// Returns grouped by warehouse
+foreach ($warehouses as $warehouse) {
+    echo $warehouse['warehouse_name'];
+    echo "Distance: {$warehouse['distance_km']} km";
+    echo "Products: {$warehouse['products_count']}";
+    echo "In Stock: {$warehouse['in_stock_count']}";
+}
+```
+
+### Get Branches in Radius
+```php
+$branches = ProductView::getBranchesInRadius($latitude, $longitude, radius: 20);
+
+foreach ($branches as $branch) {
+    echo $branch['branch_name'];
+    echo "Distance: {$branch['distance_km']} km";
+    echo "Warehouses: {$branch['warehouses_count']}";
+    echo "Total Stock: {$branch['total_stock']}";
+}
+```
+
+### Find Alternative Warehouses
+```php
+// Product is out of stock, find alternatives nearby
+$alternatives = ProductView::findAlternativeWarehouses(
+    uniqueRowId: 123,
+    latitude: $latitude,
+    longitude: $longitude,
+    radius: 50
+);
+
+if ($alternatives) {
+    echo "Original warehouse: {$alternatives['original_product']->warehouse_name}";
+    echo "Alternatives found: {$alternatives['summary']['alternatives_found']}";
+    
+    if ($alternatives['closest']) {
+        echo "Nearest: {$alternatives['closest']->warehouse_name}";
+        echo "Distance: {$alternatives['closest']->distance_km} km";
+        echo "Stock: {$alternatives['closest']->stock_quantity}";
+    }
+}
+```
+
+### Get Product Availability Map
+```php
+// Get all locations for a product with distances
+$map = ProductView::getProductAvailabilityMap(
+    productId: 123,
+    latitude: $latitude,
+    longitude: $longitude
+);
+
+echo "Product: {$map['product_name']}";
+echo "Total locations: {$map['total_locations']}";
+echo "In stock at: {$map['in_stock_locations']} locations";
+echo "Total stock: {$map['total_available_stock']} units";
+
+foreach ($map['locations'] as $location) {
+    echo "{$location['warehouse']['name']} - {$location['distance_km']} km";
+    echo "Stock: {$location['stock']['quantity']}";
+    echo "Status: {$location['stock']['status']}";
+}
+```
+
+---
+
+## 4. Advanced Search
+
+```php
+$results = ProductView::advancedSearch([
+    // Text search
+    'search' => 'laptop',
+    
+    // Price range
+    'min_price' => 500,
+    'max_price' => 2000,
+    
+    // Stock range
+    'min_stock' => 10,
+    'max_stock' => 1000,
+    
+    // Stock status (string or array)
+    'stock_status' => 'IN_STOCK',
+    'stock_status' => ['IN_STOCK', 'LOW_STOCK'],
+    
+    // Featured
+    'is_feature' => true,
+    
+    // Has discount
+    'has_discount' => true,
+    
+    // Categories (single or array)
+    'category_ids' => [1, 2, 3],
+    
+    // Brands
+    'brand_ids' => [5, 6],
+    
+    // Branches
+    'branch_ids' => [10, 11],
+    
+    // Warehouses
+    'warehouse_ids' => [20, 21],
+    
+    // Organization
+    'organization_id' => 1,
+    
+    // Has institutional works
+    'has_institutional_works' => true,
+    
+    // Has variants
+    'has_variants' => true,
+    
+    // Sorting
+    'sort_by' => 'product_price',
+    'sort_direction' => 'desc',
+    
+    // Pagination
+    'paginate' => true,
+    'per_page' => 20
+]);
+```
+
+---
+
+## 5. Statistics & Reports
+
+### Stock Summary
+```php
+$summary = ProductView::getStockSummary();
+$summary = ProductView::getStockSummary(branchId: 1);
+$summary = ProductView::getStockSummary(organizationId: 1);
+
+// Returns:
+[
+    'total_products' => 150,
+    'total_stock_locations' => 450,
+    'in_stock' => 300,
+    'low_stock' => 100,
+    'out_of_stock' => 50,
+    'total_inventory_value' => 125000.00,
+    'total_units' => 5000,
+    'average_stock_per_product' => 33.33,
+    'total_warehouses' => 10,
+    'total_branches' => 5
+]
+```
+
+### Category Statistics
+```php
+$stats = ProductView::getCategoryStats();
+$stats = ProductView::getCategoryStats(branchId: 1);
+
+// Returns array of:
+[
+    [
+        'category_id' => 1,
+        'category_name' => 'Electronics',
+        'product_count' => 50,
+        'total_stock' => 1500,
+        'total_value' => 75000,
+        'in_stock' => 40,
+        'low_stock' => 8,
+        'out_of_stock' => 2
+    ],
+    // ...
+]
+```
+
+### Brand, Warehouse, Branch Stats
+```php
+$brandStats = ProductView::getBrandStats();
+$warehouseStats = ProductView::getWarehouseStats();
+$branchStats = ProductView::getBranchStats();
+```
+
+### Stock Alerts
+```php
+$alerts = ProductView::getStockAlerts();
+$alerts = ProductView::getStockAlerts(branchId: 1);
+
+// Returns:
+[
+    'critical' => Collection,      // Out of stock products
+    'warning' => Collection,       // Low stock products
+    'needs_restock' => Collection, // Below threshold
+    'summary' => [
+        'critical_count' => 15,
+        'warning_count' => 30,
+        'affected_products' => 45
+    ]
+]
+```
+
+### Products Requiring Attention
+```php
+$attention = ProductView::getProductsRequiringAttention();
+
+// Returns:
+[
+    'out_of_stock' => [
+        'count' => 15,
+        'products' => Collection (top 10),
+        'lost_value' => 25000
+    ],
+    'low_stock' => [
+        'count' => 30,
+        'products' => Collection (top 10),
+        'at_risk_value' => 45000
+    ],
+    'overstocked' => [
+        'count' => 5,
+        'products' => Collection (top 10),
+        'tied_up_value' => 100000
+    ],
+    'no_movement' => [
+        'products' => Collection (top 10)
+    ]
+]
+```
+
+---
+
+## 6. Product Comparison & Analysis
+
+### Multi-Location Product Details
+```php
+$details = ProductView::getMultiLocationProduct(productId: 123);
+
+// Returns:
+[
+    'product' => [...],
+    'locations' => [
+        [
+            'warehouse' => [...],
+            'branch' => [...],
+            'stock' => [...],
+            'value' => 12500
+        ],
+        // ...
+    ],
+    'summary' => [
+        'total_locations' => 5,
+        'total_stock' => 150,
+        'total_value' => 62500,
+        'warehouses_count' => 5,
+        'branches_count' => 3
+    ]
+]
+```
+
+### Compare Products by SKU
+```php
+$comparison = ProductView::compareProductsBySku('SKU-12345');
+
+// Returns:
+[
+    'sku' => 'SKU-12345',
+    'total_variants' => 3,
+    'products' => Collection,
+    'price_range' => [
+        'min' => 999,
+        'max' => 1499,
+        'avg' => 1249
+    ],
+    'stock_summary' => [
+        'total_stock' => 250,
+        'total_warehouses' => 8,
+        'total_branches' => 4
+    ],
+    'availability' => [
+        'in_stock' => 6,
+        'low_stock' => 1,
+        'out_of_stock' => 1
+    ]
+]
+```
+
+### Inventory Turnover
+```php
+$turnover = ProductView::getInventoryTurnover();
+$turnover = ProductView::getInventoryTurnover(branchId: 1);
+```
+
+---
+
+## 7. Helper Methods & Accessors
+
+### Instance Methods
+```php
+$product = ProductView::find(123);
+
+// Availability checks
+$product->isAvailable();              // true/false
+$product->needsRestock();             // true/false
+$product->inStock();                  // true/false
+$product->hasDiscount();              // true/false
+$product->isFeatured();               // true/false
+$product->hasInstitutionalWorks();    // true/false
+$product->hasMultipleWarehouses();    // true/false
+$product->hasMultipleBranches();      // true/false
+$product->hasVariants();              // true/false
+
+// Price calculations
+$product->getFinalPrice();            // With discount
+$product->getDiscountPercentage();    // %
+
+// Formatted values
+$product->formatted_price;            // "1,250.00"
+$product->formatted_inventory_value;  // "45,000.00"
+$product->stock_status_color;         // "green", "orange", "red"
+
+// Array accessors
+$product->other_warehouse_ids_array;
+$product->other_warehouse_names_array;
+$product->other_warehouses_detailed;
+$product->institutional_works_detailed;
+$product->product_branches_detailed;
+$product->sku_variants_detailed;
+```
+
+---
+
+## 8. Real-World Examples
+
+### E-Commerce: Find Product Near User
+```php
+// User searching for product
+$userLat = 30.0444;
+$userLon = 31.2357;
+$productId = 123;
+
+// Find nearest available
+$nearest = ProductView::getNearestAvailableProduct(
+    $productId,
+    $userLat,
+    $userLon,
+    radius: 30
+);
+
+if ($nearest) {
+    return [
+        'available' => true,
+        'location' => $nearest->warehouse_name,
+        'distance' => round($nearest->distance_km, 1) . ' km',
+        'stock' => $nearest->stock_quantity,
+        'price' => $nearest->formatted_price
+    ];
+}
+```
+
+### Inventory Management: Daily Report
+```php
+$branchId = 1;
+
+$report = [
+    'summary' => ProductView::getStockSummary($branchId),
+    'alerts' => ProductView::getStockAlerts($branchId),
+    'attention' => ProductView::getProductsRequiringAttention($branchId),
+    'top_value' => ProductView::getTopByValue(10, ['branch_id' => $branchId]),
+    'low_stock' => ProductView::getAllLowStock($branchId)
+];
+```
+
+### Store Locator: Find Stores with Product
+```php
+$map = ProductView::getProductAvailabilityMap(
+    $productId,
+    $userLat,
+    $userLon
+);
+
+$inStockLocations = collect($map['locations'])
+    ->where('stock.status', 'IN_STOCK')
+    ->take(5);
+```
+
+### Admin Dashboard: Overview
+```php
+$dashboard = [
+    'stats' => ProductView::getStockSummary(),
+    'categories' => ProductView::getCategoryStats(),
+    'branches' => ProductView::getBranchStats(),
+    'alerts' => ProductView::getStockAlerts(),
+    'featured' => ProductView::getAllFeatured()
+];
+```

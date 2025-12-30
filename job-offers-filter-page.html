@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عروض العمل - منصة التوريد الذكية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="h-12 w-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-xl flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-black text-gray-900">منصة التوريد</h1>
+                        <p class="text-xs text-gray-600">عروض العمل المتاحة</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button class="relative px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-bold hover:bg-purple-200 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 h-5 w-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- Sidebar Filters -->
+            <aside class="lg:w-80 flex-shrink-0">
+                <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                    
+                    <!-- Filter Header -->
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-black text-gray-900 flex items-center gap-2">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                            </svg>
+                            الفلاتر
+                        </h2>
+                        <button class="text-sm text-purple-600 font-bold hover:text-purple-700">
+                            مسح الكل
+                        </button>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-2">البحث</label>
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                placeholder="ابحث عن عروض العمل..."
+                                class="w-full px-4 py-3 pr-10 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none"
+                            >
+                            <svg class="absolute right-3 top-3.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-3">التصنيف</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 bg-purple-50 rounded-lg cursor-pointer border-2 border-purple-200">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded" checked>
+                                <span class="mr-3 font-semibold text-gray-700">جميع التصنيفات</span>
+                                <span class="mr-auto text-sm text-gray-500">(50)</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded">
+                                <span class="mr-3 font-semibold text-gray-700">مواد بناء</span>
+                                <span class="mr-auto text-sm text-gray-500">(18)</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded">
+                                <span class="mr-3 font-semibold text-gray-700">معدات ثقيلة</span>
+                                <span class="mr-auto text-sm text-gray-500">(15)</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded">
+                                <span class="mr-3 font-semibold text-gray-700">أثاث ومفروشات</span>
+                                <span class="mr-auto text-sm text-gray-500">(10)</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded">
+                                <span class="mr-3 font-semibold text-gray-700">خدمات لوجستية</span>
+                                <span class="mr-auto text-sm text-gray-500">(7)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Budget Range -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-3">نطاق الميزانية</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="radio" name="budget" class="w-5 h-5 text-purple-600">
+                                <span class="mr-3 font-semibold text-gray-700">أقل من 200,000 ريال</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="radio" name="budget" class="w-5 h-5 text-purple-600">
+                                <span class="mr-3 font-semibold text-gray-700">200,000 - 500,000 ريال</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="radio" name="budget" class="w-5 h-5 text-purple-600">
+                                <span class="mr-3 font-semibold text-gray-700">500,000 - 1,000,000 ريال</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="radio" name="budget" class="w-5 h-5 text-purple-600">
+                                <span class="mr-3 font-semibold text-gray-700">أكثر من 1,000,000 ريال</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Location Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-3">الموقع</label>
+                        <select class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none font-semibold">
+                            <option>جميع المواقع</option>
+                            <option>الرياض</option>
+                            <option>جدة</option>
+                            <option>الدمام</option>
+                            <option>القاهرة</option>
+                            <option>دبي</option>
+                        </select>
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-gray-700 mb-3">حالة العرض</label>
+                        <div class="space-y-2">
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="radio" name="status" class="w-5 h-5 text-purple-600" checked>
+                                <span class="mr-3 font-semibold text-gray-700">الكل</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="radio" name="status" class="w-5 h-5 text-purple-600">
+                                <span class="mr-3 font-semibold text-gray-700">جديد</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="radio" name="status" class="w-5 h-5 text-purple-600">
+                                <span class="mr-3 font-semibold text-gray-700">عاجل</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-purple-50 transition-all">
+                                <input type="radio" name="status" class="w-5 h-5 text-purple-600">
+                                <span class="mr-3 font-semibold text-gray-700">مميز</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Sort By -->
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-3">ترتيب حسب</label>
+                        <select class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none font-semibold">
+                            <option>الأحدث</option>
+                            <option>الميزانية (الأعلى أولاً)</option>
+                            <option>الميزانية (الأقل أولاً)</option>
+                            <option>عدد العروض</option>
+                        </select>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- Job Listings -->
+            <main class="flex-1">
+                
+                <!-- Results Header -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-black text-gray-900 mb-1">عروض العمل المتاحة</h2>
+                            <p class="text-gray-600">تم العثور على <span class="font-bold text-purple-600">50</span> فرصة عمل</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button class="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg font-bold hover:bg-purple-200 transition-all">
+                                <svg class="inline-block w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                                تصدير النتائج
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jobs Grid -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <!-- Job Card 1 -->
+                    <div class="card-hover bg-white rounded-2xl p-6 border-2 border-gray-100 shadow-lg relative overflow-hidden fade-in">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-green-500 to-emerald-500"></div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="relative px-4 py-1.5 bg-green-100 text-green-700 rounded-full text-xs font-bold">
+                                جديد
+                                <span class="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full pulse-dot"></span>
+                            </span>
+                            <span class="text-gray-500 text-sm font-semibold flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                منذ ساعتين
+                            </span>
+                        </div>
+
+                        <div class="flex items-start gap-4 mb-5">
+                            <div class="h-16 w-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-black text-gray-900 mb-1">توريد مواد بناء</h3>
+                                <p class="text-gray-600 text-sm font-semibold">شركة البناء المتطور</p>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-600 mb-5 leading-relaxed text-sm">
+                            مطلوب توريد 80 طن أسمنت بورتلاندي، 40 طن حديد تسليح، ورمل وزلط لمشروع سكني كبير. التسليم خلال أسبوعين.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg text-xs font-bold">مواد بناء</span>
+                            <span class="px-3 py-1.5 bg-red-50 text-red-700 rounded-lg text-xs font-bold">عاجل</span>
+                            <span class="px-3 py-1.5 bg-purple-50 text-purple-700 rounded-lg text-xs font-bold">كميات كبيرة</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 mb-5 text-sm">
+                            <div class="flex items-center gap-1.5 text-gray-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                </svg>
+                                <span class="font-semibold">القاهرة</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-gray-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                                <span class="font-semibold">15 عرض</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-5 border-t border-gray-100">
+                            <div>
+                                <p class="text-xs text-gray-500 mb-1">الميزانية المقدرة</p>
+                                <p class="text-2xl font-black text-gray-900">350,000 <span class="text-lg">ريال</span></p>
+                            </div>
+                            <button class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                                تقديم عرض
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Job Card 2 -->
+                    <div class="card-hover bg-white rounded-2xl p-6 border-2 border-gray-100 shadow-lg relative overflow-hidden fade-in">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-500 to-orange-500"></div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-4 py-1.5 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold">
+                                مميز ⭐
+                            </span>
+                            <span class="text-gray-500 text-sm font-semibold flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                منذ 4 ساعات
+                            </span>
+                        </div>
+
+                        <div class="flex items-start gap-4 mb-5">
+                            <div class="h-16 w-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-black text-gray-900 mb-1">معدات بناء ثقيلة</h3>
+                                <p class="text-gray-600 text-sm font-semibold">مؤسسة التشييد الحديث</p>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-600 mb-5 leading-relaxed text-sm">
+                            حاجة ماسة لتوريد 4 حفارات هيدروليكية، 3 رافعات شوكية، و2 خلاطة خرسانة. عقد طويل الأجل لمدة سنة.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-3 py-1.5 bg-green-50 text-green-700 rounded-lg text-xs font-bold">معدات</span>
+                            <span class="px-3 py-1.5 bg-orange-50 text-orange-700 rounded-lg text-xs font-bold">عقد طويل</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 mb-5 text-sm">
+                            <div class="flex items-center gap-1.5 text-gray-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                </svg>
+                                <span class="font-semibold">الرياض</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-gray-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                                <span class="font-semibold">28 عرض</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-5 border-t border-gray-100">
+                            <div>
+                                <p class="text-xs text-gray-500 mb-1">الميزانية المقدرة</p>
+                                <p class="text-2xl font-black text-gray-900">750,000 <span class="text-lg">ريال</span></p>
+                            </div>
+                            <button class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                                تقديم عرض
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Job Card 3 -->
+                    <div class="card-hover bg-white rounded-2xl p-6 border-2 border-gray-100 shadow-lg relative overflow-hidden fade-in">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="relative px-4 py-1.5 bg-purple-100 text-purple-700 rounded-full text-xs font-bold">
+                                جديد
+                                <span class="absolute -top-1 -right-1 w-2 h-2 bg-purple-500 rounded-full pulse-dot"></span>
+                            </span>
+                            <span class="text-gray-500 text-sm font-semibold flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                منذ يوم
+                            </span>
+                        </div>
+
+                        <div class="flex items-start gap-4 mb-5">
+                            <div class="h-16 w-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9.5L12 4l9 5.5M3 19l9-5.5M12 4v18.5m0-13.5l9 5.5M3 14.5l9 5"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-black text-gray-900 mb-1">أثاث مكاتب فاخر</h3>
+                                <p class="text-gray-600 text-sm font-semibold">مجموعة الأعمال الدولية</p>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-600 mb-5 leading-relaxed text-sm">
+                            توريد أثاث مكتبي لمبنى إداري جديد: 200 مكتب تنفيذي، 500 كرسي مريح، وأثاث قاعات الاجتماعات والاستقبال.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-3 py-1.5 bg-purple-50 text-purple-700 rounded-lg text-xs font-bold">أثاث</span>
+                            <span class="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg text-xs font-bold">جودة عالية</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 mb-5 text-sm">
+                            <div class="flex items-center gap-1.5 text-gray-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                </svg>
+                                <span class="font-semibold">دبي</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-gray-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                                <span class="font-semibold">22 عرض</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-5 border-t border-gray-100">
+                            <div>
+                                <p class="text-xs text-gray-500 mb-1">الميزانية المقدرة</p>
+                                <p class="text-2xl font-black text-gray-900">520,000 <span class="text-lg">ريال</span></p>
+                            </div>
+                            <button class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                                تقديم عرض
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Job Card 4 -->
+                    <div class="card-hover bg-white rounded-2xl p-6 border-2 border-gray-100 shadow-lg relative overflow-hidden fade-in">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500 to-pink-500"></div>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-4 py-1.5 bg-red-100 text-red-700 rounded-full text-xs font-bold">
+                                عاجل 🔥
+                            </span>
+                            <span class="text-gray-500 text-sm font-semibold flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                منذ 30 دقيقة
+                            </span>
+                        </div>
+
+                        <div class="flex items-start gap-4 mb-5">
+                            <div class="h-16 w-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-xl font-black text-gray-900 mb-1">خدمات لوجستية سريعة</h3>
+                                <p class="text-gray-600 text-sm font-semibold">شركة الشحن الدولي</p>
+                            </div>
+                        </div>
+
+                        <p class="text-gray-600 mb-5 leading-relaxed text-sm">
+                            نقل عاجل لـ 50 طن من المعدات الطبية من ميناء جدة إلى مستشفيات في الرياض. التسليم خلال 48 ساعة.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="px-3 py-1.5 bg-red-50 text-red-700 rounded-lg text-xs font-bold">لوجستية</span>
+                            <span class="px-3 py-1.5 bg-orange-50 text-orange-700 rounded-lg text-xs font-bold">تسليم سريع</span>
+                            <span class="px-3 py-1.5 bg-yellow-50 text-yellow-700 rounded-lg text-xs font-bold">حساس</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 mb-5 text-sm">
+                            <div class="flex items-center gap-1.5 text-gray-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                </svg>
+                                <span class="font-semibold">جدة → الرياض</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-gray-600">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                                </svg>
+                                <span class="font-semibold">8 عرض</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-5 border-t border-gray-100">
+                            <div>
+                                <p class="text-xs text-gray-500 mb-1">الميزانية المقدرة</p>
+                                <p class="text-2xl font-black text-gray-900">180,000 <span class="text-lg">ريال</span></p>
+                            </div>
+                            <button class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-2xl transition-all transform hover:scale-105">
+                                تقديم عرض
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="mt-8 flex justify-center">
+                    <div class="bg-white rounded-2xl shadow-lg p-4 inline-flex items-center gap-2">
+                        <button class="px-4 py-2 text-gray-400 font-bold rounded-lg hover:bg-gray-100 transition-all">
+                            السابق
+                        </button>
+                        <button class="px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-lg">
+                            1
+                        </button>
+                        <button class="px-4 py-2 text-gray-700 font-bold rounded-lg hover:bg-gray-100 transition-all">
+                            2
+                        </button>
+                        <button class="px-4 py-2 text-gray-700 font-bold rounded-lg hover:bg-gray-100 transition-all">
+                            3
+                        </button>
+                        <button class="px-4 py-2 text-gray-700 font-bold rounded-lg hover:bg-gray-100 transition-all">
+                            4
+                        </button>
+                        <button class="px-4 py-2 text-gray-700 font-bold rounded-lg hover:bg-gray-100 transition-all">
+                            5
+                        </button>
+                        <button class="px-4 py-2 text-indigo-600 font-bold rounded-lg hover:bg-gray-100 transition-all">
+                            التالي
+                        </button>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 border-t border-gray-200">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <p class="text-gray-600 font-semibold">© 2025 منصة التوريد الذكية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
